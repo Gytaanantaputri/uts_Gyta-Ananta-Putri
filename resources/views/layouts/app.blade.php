@@ -2,253 +2,222 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>@yield('title', 'Akuntansi - Kelola Keuangan Anda')</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyge’s K-Food Recipe</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* CSS Tambahan untuk Tampilan Awal yang Elegan */
-        .hero-section {
-            background: linear-gradient(to right, #dc3545, #8a0c1a); /* Gradient dari merah gelap ke merah tua */
-            color: white;
-            padding: 100px 0;
-            text-align: center;
-            min-height: calc(100vh - 56px); /* Menyesuaikan tinggi agar mengisi viewport, dikurangi tinggi navbar */
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
 
-        .hero-section h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .hero-section .lead {
-            font-size: 1.5rem;
-            margin-bottom: 40px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-section .btn {
-            font-size: 1.2rem;
-            padding: 15px 30px;
-            border-radius: 50px; /* Tombol lebih membulat */
-            transition: all 0.3s ease;
-        }
-
-        .hero-section .btn-light {
-            background-color: white;
-            color: #dc3545; /* Teks merah pada tombol putih */
-            border: 2px solid white;
-        }
-
-        .hero-section .btn-light:hover {
-            background-color: transparent;
-            color: white;
-            border-color: white;
-        }
-
-        .hero-section .btn-outline-light {
-            color: white;
-            border: 2px solid white;
-        }
-
-        .hero-section .btn-outline-light:hover {
-            background-color: white;
-            color: #dc3545; /* Teks merah pada hover */
-        }
-
-        /* Penyesuaian jika ada footer */
         body {
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+            background: linear-gradient(135deg, #ff8cb3, #ffd6e0, #fff0f6);
+            overflow-x: hidden;
+            position: relative;
         }
-        .container.mt-4 {
-            flex-grow: 1; /* Konten utama mengisi ruang yang tersisa */
+
+        /* EMOJI BACKGROUND */
+        .emoji-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 70px;
+            animation: float 18s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(10deg); }
+            50% { transform: translateY(0) rotate(-10deg); }
+            75% { transform: translateY(25px) rotate(5deg); }
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            background: #104f44;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 1000; /* penting! biar di atas */
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+            position: relative;
+        }
+
+        nav ul li a, .dropdown-btn {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, .dropdown-btn:hover {
+            color: #ffd6e0;
+        }
+
+        /* DROPDOWN FIX */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+            border-radius: 8px;
+            top: 45px;
+            left: 0;
+            z-index: 2000;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: #104f44;
+            padding: 10px 18px;
+            text-decoration: none;
+            display: block;
+            font-weight: 500;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ffd6e0;
+            color: #000;
+        }
+
+        .dropdown.show .dropdown-content {
+            display: block;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px 70px;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            max-width: 900px;
+            text-align: center;
+        }
+
+        footer {
+            background: #104f44;
+            text-align: center;
+            padding: 15px;
+            color: #ffffff;
+            font-size: 14px;
+            box-shadow: 0 -3px 10px rgba(0,0,0,0.3);
+        }
+
+        footer span {
+            font-weight: 600;
+            color: #ffd6e0;
         }
     </style>
-
-    @stack('styles')
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
-        <div class="container">
-            <a class="navbar-brand" href="{{ url('/dashboard') }}">Akuntansi</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuTransaksi" data-bs-toggle="dropdown">
-                            Transaksi
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('journals.index') }}">Jurnal Umum</a></li>
-                            <li><a class="dropdown-item" href="{{ route('journals.penyesuaian') }}">Jurnal Penyesuaian</a></li>
-                            <li><a class="dropdown-item" href="{{ route('journals.penutup') }}">Jurnal Penutup</a></li>
-                            <li><a class="dropdown-item" href="{{ route('ledger.index') }}">Buku Besar</a></li>
-                            <li><a class="dropdown-item" href="{{ route('cashbank.index') }}">Kas & Bank</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
-                            Data Master
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('accounts.index') }}">Daftar Akun</a></li>
-                            <li><a class="dropdown-item" href="{{ route('periode-akuntansi.index') }}">Periode Akuntansi</a></li>
-                            <li><a class="dropdown-item" href="{{ route('units.index') }}">Unit / Departemen</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
-                            Data Akademik Sekolah
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('siswa.index') }}">Daftar Siswa</a></li>
-                            <li><a class="dropdown-item" href="{{ route('periode-akuntansi.index') }}">Daftar Guru</a></li>
-                            <li><a class="dropdown-item" href="{{ route('units.index') }}">Jadwal Guru</a></li>
-                        </ul>
-                    </li>
-
-                      <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
-                            Data Produk 
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('produk.index') }}">Daftar Produk</a></li>
-                            <li><a class="dropdown-item" href="{{ route('supplier.index') }}">Daftar Supplier</a></li>
-                           
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuLaporan" data-bs-toggle="dropdown">
-                            Laporan
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('laporan.jurnal-umum') }}">Jurnal Umum</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.neraca-saldo') }}">Neraca Saldo</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.laba-rugi') }}">Laba Rugi</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.neraca') }}">Neraca</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.perubahan-modal') }}">Perubahan Modal</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.arus-kas') }}">Arus Kas</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuPengaturan" data-bs-toggle="dropdown">
-                            Pengaturan
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Manajemen User</a></li>
-                            <li>
-                                <form action="{{ route('transaksi.reset') }}" method="POST" onsubmit="return confirm('Yakin ingin mengosongkan semua data transaksi? Semua data akan dihapus secara permanen!')">
-                                    @csrf
-                                    <button class="btn btn-danger w-100" type="submit">
-                                        Kosongkan
-                                    </button>
-                                </form>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-white" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {{ Auth::user()->name ?? 'Guest' }}
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                            {{-- Anda bisa menambahkan link terkait user lain di sini jika dibutuhkan --}}
-                            {{-- <li><a class="dropdown-item" href="#">Profile</a></li> --}}
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button class="dropdown-item" type="submit">Logout</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-<div class="container-fluid p-0"> {{-- Dulu: p-0, sekarang pakai p-4 agar ada ruang --}}
-
-    @yield('content') {{-- Ini adalah placeholder utama untuk konten spesifik halaman anak --}}
-
-    {{-- Default Home Page Content (Hero Section) --}}
-    @if (!trim($__env->yieldContent('content')))
-        <section class="hero-section">
-            <div class="container">
-                <h1 class="animate__animated animate__fadeInDown">Aplikasi Akuntansi Modern</h1>
-                <p class="lead animate__animated animate__fadeInUp">
-                    Kelola semua aspek keuangan bisnis Anda dengan mudah, akurat, dan efisien.
-                </p>
-                <div class="mt-4 animate__animated animate__fadeInUp animate__delay-1s">
-                    @auth
-                        <a href="{{ url('/dashboard') }}" class="btn btn-light me-3">
-                            <i class="bi bi-speedometer2 me-2"></i> Pergi ke Dashboard
-                        </a>
-                    @else
-                        <a href="{{ route('login') }}" class="btn btn-light me-3">
-                            <i class="bi bi-box-arrow-in-right me-2"></i> Login
-                        </a>
-                        <a href="{{ route('register') }}" class="btn btn-outline-light">
-                            <i class="bi bi-person-plus me-2"></i> Daftar Sekarang
-                        </a>
-                    @endauth
-                </div>
-            </div>
-        </section>
-    @endif
-
-</div>
-
-
-    <div class="container mt-4"> {{-- Pesan flash dan error tetap di container terpisah --}}
-        @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        @endif
-
-        @if (session('error'))
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            {{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        @endif
-
-        @if ($errors->any())
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <strong>Terjadi kesalahan:</strong>
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        @endif
-
+    <div class="emoji-bg">
+        <span class="emoji" style="top:10%; left:8%;">🍜</span>
+        <span class="emoji" style="top:25%; left:80%;">🍱</span>
+        <span class="emoji" style="top:65%; left:15%;">🍙</span>
+        <span class="emoji" style="top:75%; left:70%;">🍡</span>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    @stack('scripts')
+    <nav>
+        <div class="brand">🍱 Gyge’s K-Food</div>
+        <ul>
+            <li><a href="/dashboard">Home</a></li>
+            <li><a href="{{ route('recipes.index') }}">Recipes</a></li>
+            <li><a href="{{ route('categories.index') }}">Categories</a></li>
+
+            <li class="dropdown">
+                <button class="dropdown-btn" id="dropdownToggle">More ▾</button>
+                <div class="dropdown-content" id="dropdownMenu">
+                    <a href="{{ route('favorites.index') }}">Favorites</a>
+                    <a href="{{ route('contacts.index') }}">Contact</a>
+                    <a href="{{ route('about') }}">About</a>
+                </div>
+            </li>
+
+            <li><a href="{{ route('profile') }}">Profile</a></li>
+            <li>
+                <a href="#" onclick="event.preventDefault();document.getElementById('logout-form').submit();">Logout</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="main">
+        <div class="content-box">
+            @yield('content')
+        </div>
+    </div>
+
+    <footer>
+        © 2025 <span>Gyge’s K-Food Recipe</span> | All Rights Reserved
+    </footer>
+
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+        @csrf
+    </form>
+
+    <script>
+        const dropdown = document.querySelector('.dropdown');
+        const toggle = document.getElementById('dropdownToggle');
+
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+    </script>
 </body>
 </html>

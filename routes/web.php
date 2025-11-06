@@ -11,10 +11,31 @@ use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\SantriController;
+use App\Http\Controllers\MentorController;
+use App\Http\Controllers\QuizSoalController;
+use App\Http\Controllers\AktivitasController;
+use App\Http\Controllers\AktivitasInteraktifController;
+use App\Http\Controllers\ForumController;
+use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ProfileController;
+
 
 Route::get('/', function () {
     return view('frontend');
 });
+
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
+
+Route::get('/profile', function () {
+    return view('profile');
+})->name('profile');
+
 
 Route::middleware([
     'auth:sanctum',
@@ -59,6 +80,22 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('produk', ProdukController::class);
     Route::resource('supplier', SupplierController::class);
 
-    
+    Route::resource('santri', SantriController::class);
+    Route::resource('mentor', MentorController::class);
+    Route::resource('quiz_soal', QuizSoalController::class);
+    Route::resource('aktivitas', AktivitasController::class);
+    Route::resource('aktivitas_interaktif', AktivitasInteraktifController::class);
+
+    Route::resource('forum', ForumController::class);
+
+    Route::resource('recipes', RecipeController::class);
+
+   Route::resource('recipes', RecipeController::class);
+Route::resource('favorites', FavoriteController::class);
+Route::resource('categories', CategoryController::class);
+Route::resource('contacts', ContactController::class);
+
+
+
 
 });
