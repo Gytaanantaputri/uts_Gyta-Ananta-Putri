@@ -11,7 +11,7 @@
         height: 190px;
         border-radius: 12px;
         overflow: hidden;
-        border: 3px solid #f4a4c4;
+        border: 3px solid #850234ff;
         box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
         background: #fff;
         display: flex;
@@ -33,14 +33,14 @@
 
 
         {{-- Nama dan Bio --}}
-        <h2 class="text-3xl font-extrabold text-pink-700 mb-1 drop-shadow-sm">Gyta Ananta Putri 🌸</h2>
-        <p class="text-gray-500 text-lg mb-8 italic">Mahasiswi | Pecinta Makanan Korea 🍱💗</p>
+        <h2 class="text-3xl font-extrabold text-pink-700 mb-1 drop-shadow-sm">Gyta Ananta Putri </h2>
+        <p class="text-gray-500 text-lg mb-8 italic">Mahasiswi | Pecinta Makanan Korea 🍱</p>
 
         {{-- Info Detail --}}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
             <div class="bg-pink-50/70 p-5 rounded-2xl shadow-sm border border-pink-100">
                 <h3 class="font-semibold text-pink-700 mb-1">📧 Email</h3>
-                <p class="text-gray-700">Gytaanantaputri@gmail.com</p>
+                <p class="text-gray-700">gytaanantaputri@gmail.com</p>
             </div>
 
             <div class="bg-pink-50/70 p-5 rounded-2xl shadow-sm border border-pink-100">
@@ -56,7 +56,7 @@
             <div class="bg-pink-50/70 p-5 rounded-2xl shadow-sm border border-pink-100 md:col-span-2">
                 <h3 class="font-semibold text-pink-700 mb-1">💬 Tentang Saya</h3>
                 <p class="text-gray-700 leading-relaxed">
-                    Hai~ aku Gyta 💕 Aku suka banget makanan Korea seperti tteokbokki, bibimbap, dan kimbap 🍙  
+                    Hai saya Gyta, saya suka banget makanan Korea seperti tteokbokki, bibimbap, dan kimbap 🍙  
                 </p>
             </div>
         </div>

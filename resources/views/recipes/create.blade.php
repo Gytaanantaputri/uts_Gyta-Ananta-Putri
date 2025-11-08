@@ -9,7 +9,7 @@ html, body {
 
 .create-page {
     min-height: 100vh;
-    background: linear-gradient(135deg, #ffb6c1 0%, #ffd6e0 50%, #fff0f6 100%);
+    background: linear-gradient(135deg, #931616ff 0%, #ffd6e0 50%, #fff0f6 100%);
     padding: 80px 20px;
 }
 
@@ -27,7 +27,7 @@ html, body {
 .recipe-form-wrapper h2 {
     font-size: 34px;
     font-weight: 800;
-    color: #004d40;
+    color: #931616ff;
     margin-bottom: 40px;
 }
 
@@ -36,7 +36,7 @@ html, body {
 .recipe-form-wrapper select {
     width: 100%;
     padding: 16px 18px;
-    border: 2px solid #00796b;
+    border: 2px solid #931616ff;
     border-radius: 12px;
     background: #fafafa;
     color: #333;
@@ -48,7 +48,7 @@ html, body {
 .recipe-form-wrapper input:focus,
 .recipe-form-wrapper textarea:focus,
 .recipe-form-wrapper select:focus {
-    border-color: #004d40;
+    border-color: #931616ff;
     background: #fff;
     box-shadow: 0 0 10px rgba(0, 121, 107, 0.3);
     outline: none;
@@ -61,7 +61,7 @@ html, body {
 
 .recipe-form-wrapper .btn-save {
     width: 100%;
-    background: #004d40;
+    background: #931616ff;
     color: #fff;
     padding: 16px;
     border: none;
@@ -74,14 +74,14 @@ html, body {
 }
 
 .recipe-form-wrapper .btn-save:hover {
-    background: #00796b;
+    background: #931616ff;
     transform: scale(1.02);
 }
 
 .recipe-form-wrapper .back {
     display: inline-block;
     margin-top: 25px;
-    color: #00796b;
+    color: #931616ff;
     font-weight: 600;
     font-size: 16px;
     text-decoration: none;
@@ -89,7 +89,7 @@ html, body {
 }
 
 .recipe-form-wrapper .back:hover {
-    color: #004d40;
+    color: #931616ff;
 }
 
 @media (max-width: 768px) {

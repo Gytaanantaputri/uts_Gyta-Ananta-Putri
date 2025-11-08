@@ -9,7 +9,7 @@ body {
 /* ===== Container Utama ===== */
 .recipe-detail-container {
     min-height: 100vh;
-    background: linear-gradient(135deg, #ffc0cb 0%, #ffe6f0 50%, #fff0f6 100%);
+    background: linear-gradient(135deg, #931616ff 0%, #ffe6f0 50%, #fff0f6 100%);
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -51,7 +51,7 @@ body {
 /* ===== Judul ===== */
 .recipe-detail h2 {
     font-size: 30px;
-    color: #004d40;
+    color: #931616ff;
     font-weight: 800;
     margin-bottom: 20px;
     text-align: center;
@@ -71,14 +71,14 @@ body {
 .recipe-detail .back {
     display: inline-block;
     margin-top: 20px;
-    color: #004d40;
+    color: #931616ff;
     font-weight: 600;
     text-decoration: none;
     transition: all 0.3s ease;
 }
 
 .recipe-detail .back:hover {
-    color: #00796b;
+    color: #931616ff;
     text-decoration: underline;
 }
 

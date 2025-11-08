@@ -13,7 +13,7 @@
     }
 
     h2 {
-        color: #104f44;
+        color: #931616ff;
         font-size: 32px;
         font-weight: 700;
         margin-bottom: 25px;
@@ -33,7 +33,7 @@
     }
 
     th {
-        background: #104f44;
+        background: #931616ff;
         color: #ffffff;
         font-weight: 600;
         text-transform: uppercase;
@@ -59,13 +59,13 @@
     }
 
     .btn-add {
-        background: #104f44;
+        background: #931616ff;
         color: #fff;
         margin-bottom: 20px;
     }
 
     .btn-add:hover {
-        background: #0a3730;
+        background: #931616ff;
     }
 
     .btn-edit {

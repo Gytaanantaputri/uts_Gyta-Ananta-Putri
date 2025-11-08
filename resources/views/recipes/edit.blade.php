@@ -13,7 +13,7 @@
 }
 
 .edit-box h2 {
-    color: #004d40;
+    color: #80061eff;
     font-weight: 700;
     margin-bottom: 20px;
 }
@@ -22,7 +22,7 @@
 .edit-box textarea {
     width: 100%;
     padding: 12px;
-    border: 2px solid #004d40;
+    border: 2px solid #80061eff;
     border-radius: 8px;
     background: #fff;
     margin-bottom: 15px;
@@ -35,7 +35,7 @@
 
 .edit-box .btn-update {
     width: 100%;
-    background: #004d40;
+    background: #80061eff;
     color: #fff;
     padding: 12px;
     border: none;
@@ -46,13 +46,13 @@
 }
 
 .edit-box .btn-update:hover {
-    background: #00796b;
+    background: #80061eff;
 }
 
 .edit-box .back {
     display: inline-block;
     margin-top: 15px;
-    color: #004d40;
+    color: #80061eff;
     font-size: 14px;
 }
 </style>

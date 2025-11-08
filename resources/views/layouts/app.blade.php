@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gyge’s K-Food Recipe</title>
+    <title>🍜 Gyge’s K-Food Recipe</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
@@ -15,16 +15,20 @@
             font-family: 'Poppins', sans-serif;
         }
 
+        /* 🌶 BACKGROUND HOT RED GRADIENT + FOTO SAMAR */
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: linear-gradient(135deg, #ff8cb3, #ffd6e0, #fff0f6);
+            background: 
+                linear-gradient(145deg, rgba(179, 0, 0, 0.85), rgba(255, 26, 26, 0.85), rgba(128, 0, 0, 0.85)),
+                url("/img/pasar korea.jpg") center/cover no-repeat;
             overflow-x: hidden;
             position: relative;
+            background-attachment: fixed;
         }
 
-        /* EMOJI BACKGROUND */
+        /* 🍱 EMOJI BACKGROUND MENGAMBANG - dibuat lebih kecil & lebih banyak */
         .emoji-bg {
             position: fixed;
             inset: 0;
@@ -35,35 +39,37 @@
 
         .emoji {
             position: absolute;
-            font-size: 70px;
-            animation: float 18s ease-in-out infinite;
-            opacity: 0.7;
+            font-size: 45px; /* 🔥 lebih kecil dari sebelumnya */
+            opacity: 0.6;
+            animation: float 22s ease-in-out infinite;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-30px) rotate(10deg); }
+            25% { transform: translateY(-20px) rotate(10deg); }
             50% { transform: translateY(0) rotate(-10deg); }
-            75% { transform: translateY(25px) rotate(5deg); }
+            75% { transform: translateY(15px) rotate(5deg); }
         }
 
         /* NAVBAR */
         nav {
             width: 100%;
-            background: #104f44;
+            background: rgba(60, 0, 0, 0.9);
             padding: 18px 50px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
             position: relative;
-            z-index: 1000; /* penting! biar di atas */
+            z-index: 1000;
         }
 
         .brand {
             font-size: 22px;
             font-weight: 700;
             color: #ffffff;
+            letter-spacing: 1px;
         }
 
         nav ul {
@@ -71,7 +77,6 @@
             gap: 25px;
             list-style: none;
             align-items: center;
-            position: relative;
         }
 
         nav ul li a, .dropdown-btn {
@@ -86,10 +91,10 @@
         }
 
         nav ul li a:hover, .dropdown-btn:hover {
-            color: #ffd6e0;
+            color: #ffb3b3;
         }
 
-        /* DROPDOWN FIX */
+        /* DROPDOWN */
         .dropdown {
             position: relative;
         }
@@ -108,7 +113,7 @@
         }
 
         .dropdown-content a {
-            color: #104f44;
+            color: #800000;
             padding: 10px 18px;
             text-decoration: none;
             display: block;
@@ -116,15 +121,14 @@
         }
 
         .dropdown-content a:hover {
-            background-color: #ffd6e0;
-            color: #000;
+            background-color: #ffe5e5;
         }
 
         .dropdown.show .dropdown-content {
             display: block;
         }
 
-        /* MAIN */
+        /* MAIN CONTENT */
         .main {
             flex: 1;
             display: flex;
@@ -135,40 +139,60 @@
             z-index: 1;
         }
 
+        /* 💭 Background putih jadi lebih samar */
         .content-box {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.75); /* dari 0.9 ke 0.75 agar lebih transparan */
             padding: 50px 70px;
             border-radius: 28px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
             max-width: 900px;
             text-align: center;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         footer {
-            background: #104f44;
+            background: rgba(60, 0, 0, 0.95);
             text-align: center;
             padding: 15px;
             color: #ffffff;
             font-size: 14px;
-            box-shadow: 0 -3px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 -3px 10px rgba(0,0,0,0.5);
         }
 
         footer span {
             font-weight: 600;
-            color: #ffd6e0;
+            color: #ffb3b3;
         }
     </style>
 </head>
+
 <body>
     <div class="emoji-bg">
-        <span class="emoji" style="top:10%; left:8%;">🍜</span>
-        <span class="emoji" style="top:25%; left:80%;">🍱</span>
-        <span class="emoji" style="top:65%; left:15%;">🍙</span>
-        <span class="emoji" style="top:75%; left:70%;">🍡</span>
+        <!-- 🌈 Lebih banyak emoji makanan & minuman Korea -->
+        <span class="emoji" style="top:5%; left:8%;">🍜</span>
+        <span class="emoji" style="top:15%; left:25%;">🥢</span>
+        <span class="emoji" style="top:35%; left:70%;">🍙</span>
+        <span class="emoji" style="top:50%; left:40%;">🍡</span>
+        <span class="emoji" style="top:75%; left:10%;">🍶</span>
+        <span class="emoji" style="top:20%; left:85%;">🍱</span>
+        <span class="emoji" style="top:65%; left:60%;">🍥</span>
+        <span class="emoji" style="top:80%; left:45%;">🍢</span>
+        <span class="emoji" style="top:10%; left:55%;">🥟</span>
+        <span class="emoji" style="top:30%; left:15%;">🍧</span>
+        <span class="emoji" style="top:60%; left:85%;">🥠</span>
+        <span class="emoji" style="top:85%; left:75%;">🥮</span>
+        <span class="emoji" style="top:25%; left:45%;">🍵</span>
+        <span class="emoji" style="top:40%; left:90%;">🧋</span>
+        <span class="emoji" style="top:70%; left:25%;">🍛</span>
     </div>
 
     <nav>
-        <div class="brand">🍱 Gyge’s K-Food</div>
+        <div class="brand">🍜 Gyge’s Korean Meal</div>
         <ul>
             <li><a href="/dashboard">Home</a></li>
             <li><a href="{{ route('recipes.index') }}">Recipes</a></li>
@@ -197,7 +221,7 @@
     </div>
 
     <footer>
-        © 2025 <span>Gyge’s K-Food Recipe</span> | All Rights Reserved
+        © 2025 <span>Gyge’s Korean Meal Recipe</span> | Taste The Hot Korean  
     </footer>
 
     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">

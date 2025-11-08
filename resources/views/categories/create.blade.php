@@ -7,7 +7,7 @@
         @csrf
         <input type="text" name="name" placeholder="Category name" required
                style="padding:10px;width:100%;margin-top:15px;border-radius:8px;border:1px solid #ccc;">
-        <button type="submit" style="margin-top:15px;background:#104f44;color:#fff;padding:10px 20px;border:none;border-radius:8px;">
+        <button type="submit" style="margin-top:15px;background:#931616ff;color:#fff;padding:10px 20px;border:none;border-radius:8px;">
             Save
         </button>
     </form>
